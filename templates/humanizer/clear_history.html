@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Clear History - AI Prompt Humanizer{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-warning shadow-lg bg-dark rounded-4 mt-5">
+                <div class="card-header bg-warning bg-opacity-25 border-bottom border-warning py-4 text-center">
+                    <i class="bi bi-exclamation-triangle text-warning display-4 mb-3 d-block"></i>
+                    <h3 class="fw-bold text-light mb-0">Clear All History?</h3>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <p class="text-secondary lead">Are you absolutely sure you want to delete all your conversion history? This action cannot be undone.</p>
+                    
+                    <form method="post" class="mt-4 gx-3 d-flex justify-content-center align-items-center">
+                        {% csrf_token %}
+                        <a href="{% url 'history' %}" class="btn btn-outline-secondary rounded-pill px-4 me-3">Cancel</a>
+                        <button type="submit" class="btn btn-danger rounded-pill px-5 shadow-sm pulse-button">Yes, Delete All</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

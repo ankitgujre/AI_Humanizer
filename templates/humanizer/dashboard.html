@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Dashboard</h2>
+    <a href="{% url 'humanizer' %}" class="btn btn-primary px-4">
+        New Conversion
+    </a>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm bg-white text-center py-4">
+            <div class="card-body">
+                <h5 class="text-secondary">Total Conversions</h5>
+                <div class="display-4 fw-bold text-primary">{{ total_conversions }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm bg-white text-center py-4">
+            <div class="card-body">
+                <h5 class="text-secondary">Account Status</h5>
+                <div class="display-6 mt-3 fw-bold text-success">Active</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 bg-white">
+    <div class="card-header bg-white border-bottom py-3">
+        <h5 class="mb-0">Recent Activity</h5>
+    </div>
+    <div class="card-body p-0">
+        {% if recent_conversions %}
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Date</th>
+                        <th>Snippet</th>
+                        <th>Style</th>
+                        <th class="pe-4 text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in recent_conversions %}
+                    <tr>
+                        <td class="ps-4">
+                            <span class="d-block">{{ item.created_at|date:"M d, Y" }}</span>
+                        </td>
+                        <td>
+                            <div class="text-truncate" style="max-width: 300px;">
+                                {{ item.original_text }}
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-secondary border">
+                                {{ item.get_tone_display }}
+                            </span>
+                        </td>
+                        <td class="pe-4 text-end">
+                            <a href="{% url 'history' %}#item-{{ item.id }}" class="btn btn-sm btn-outline-primary">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <p class="text-muted">No conversions yet. Click "New Conversion" to start.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - AI Prompt Humanizer{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-secondary rounded-4 bg-dark text-light overflow-hidden">
+                <div class="card-header bg-primary bg-opacity-25 border-bottom border-secondary py-4 text-center position-relative">
+                    <div class="mb-3 d-inline-block bg-primary text-white rounded-circle d-flex justify-content-center align-items-center mx-auto shadow" style="width: 80px; height: 80px; font-size: 2.5rem;">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0">{{ user.username }}</h3>
+                    <p class="text-secondary small mt-1 mb-0">{{ user.email }}</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-center bg-body-tertiary p-3 rounded-4 border border-secondary mb-4 shadow-sm">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-clock-history text-warning display-6 me-3"></i>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Joined</h6>
+                                <p class="text-muted small mb-0">{{ user.date_joined|date:"M d, Y" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center bg-body-tertiary p-3 rounded-4 border border-secondary mb-4 shadow-sm">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-file-earmark-bar-graph text-success display-6 me-3"></i>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Total Conversions</h6>
+                                <p class="text-muted small mb-0">{{ user.conversions.count }} texts humanized</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-5 border-top border-secondary pt-4 text-center">
+                        <h6 class="text-muted small fw-bold mb-3">ACCOUNT SETTINGS</h6>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger btn-lg rounded-pill shadow-sm px-5">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

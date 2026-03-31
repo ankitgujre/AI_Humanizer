@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row align-items-center mb-5 mt-5">
+    <div class="col-lg-6 mb-4">
+        <h1 class="display-5 fw-bold mb-3 text-dark">AI Prompt Humanizer</h1>
+        <p class="lead text-secondary mb-4">
+            A simple tool to convert complex AI-generated text into natural, easy-to-read human language.
+        </p>
+        <div>
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg me-2">Get Started</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-lg">Login</a>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0 bg-white">
+            <div class="card-body p-4">
+                <h5 class="text-primary mb-3">Example:</h5>
+                <div class="mb-3">
+                    <span class="badge bg-secondary mb-2">Original AI Text</span>
+                    <p class="text-muted small border-start border-3 border-secondary ps-3 fst-italic">"It is imperative to elucidate the overarching paradigm to facilitate optimal synergy among cross-functional cohorts."</p>
+                </div>
+                <div>
+                    <span class="badge bg-success mb-2">Humanized Text</span>
+                    <p class="text-dark fw-medium border-start border-3 border-success ps-3">"We need to explain the main model to help different teams work better together."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row pt-5 mt-5 text-center border-top">
+    <div class="col-md-4 mb-4">
+        <h4>Fast & Simple</h4>
+        <p class="text-muted small">Easily transform technical text without confusing options.</p>
+    </div>
+    <div class="col-md-4 mb-4">
+        <h4>Clear Tones</h4>
+        <p class="text-muted small">Choose between simple, professional, or friendly outputs.</p>
+    </div>
+    <div class="col-md-4 mb-4">
+        <h4>History Save</h4>
+        <p class="text-muted small">Access your past conversions securely at any time.</p>
+    </div>
+</div>
+{% endblock %}

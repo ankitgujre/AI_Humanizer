@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}About - AI Prompt Humanizer{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0 text-center text-lg-start">
+            <h1 class="display-4 fw-bold mb-4 text-gradient">About the Project</h1>
+            <p class="lead mb-4 text-secondary">
+                AI Prompt Humanizer is a final-year student project meant to showcase the implementation of complex text processing algorithms using modern web frameworks.
+            </p>
+            <p class="text-muted small">
+                Developed with clear, scalable architecture utilizing Django for backend logic, Bootstrap 5 for modern responsive styling, and custom Vanilla JS for interactive features.
+            </p>
+        </div>
+        <div class="col-lg-5 offset-lg-1 border-start border-3 border-primary ps-lg-5">
+            <h3 class="fw-bold mb-4 text-light"><i class="bi bi-stack text-primary me-2"></i>Technology Stack</h3>
+            <ul class="list-unstyled mb-0">
+                <li class="mb-3 d-flex align-items-center">
+                    <span class="badge bg-success bg-opacity-10 text-success rounded fs-5 me-3 px-3 py-2"><i class="bi bi-globe"></i></span>
+                    <div><strong class="d-block text-light">Frontend</strong><span class="text-muted small">HTML5, Bootstrap 5, Vanilla JS, CSS3</span></div>
+                </li>
+                <li class="mb-3 d-flex align-items-center">
+                    <span class="badge bg-warning bg-opacity-10 text-warning rounded fs-5 me-3 px-3 py-2"><i class="bi bi-terminal"></i></span>
+                    <div><strong class="d-block text-light">Backend</strong><span class="text-muted small">Python 3, Django Framework</span></div>
+                </li>
+                <li class="mb-3 d-flex align-items-center">
+                    <span class="badge bg-info bg-opacity-10 text-info rounded fs-5 me-3 px-3 py-2"><i class="bi bi-database"></i></span>
+                    <div><strong class="d-block text-light">Database</strong><span class="text-muted small">SQLite (Development ready for PostgreSQL)</span></div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="row mt-5 pt-5 border-top border-secondary text-center">
+        <div class="col-md-4 mb-4 mb-md-0">
+            <div class="p-4 bg-dark rounded-4 shadow-sm border border-secondary h-100">
+                <i class="bi bi-code-slash text-primary display-4 mb-3 d-block"></i>
+                <h4 class="fw-bold text-light">Clean Code</h4>
+                <p class="text-muted small mb-0">Following standard design patterns, strict PEP8 Python linting, and reusable Django templates.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4 mb-md-0">
+            <div class="p-4 bg-dark rounded-4 shadow-sm border border-secondary h-100">
+                <i class="bi bi-cpu text-success display-4 mb-3 d-block"></i>
+                <h4 class="fw-bold text-light">Modular Scalability</h4>
+                <p class="text-muted small mb-0">Independent app structure allows easy integration of proper NLP models or external APIs like OpenAI in the future.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 bg-dark rounded-4 shadow-sm border border-secondary h-100">
+                <i class="bi bi-shield-lock text-warning display-4 mb-3 d-block"></i>
+                <h4 class="fw-bold text-light">Secure Design</h4>
+                <p class="text-muted small mb-0">Implemented Django default auth system, CSRF protection, SQL injection prevention, and secure password hashing.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

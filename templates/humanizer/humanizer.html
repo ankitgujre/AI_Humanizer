@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h2 class="fw-bold text-dark">Humanize Text</h2>
+        <p class="text-muted">Paste your AI text below and click Humanize to make it natural.</p>
+    </div>
+
+    <!-- Input Section -->
+    <div class="col-lg-{% if result %}6{% else %}8 mx-auto{% endif %}">
+        <div class="card shadow-sm border-0 mb-4 bg-white">
+            <div class="card-body p-4">
+                <form method="post" id="humanizer-form">
+                    {% csrf_token %}
+                    <div class="mb-3 textarea-container">
+                        <label for="id_original_text" class="form-label fw-bold">Original Content</label>
+                        {{ form.original_text }}
+                        <div class="char-counter">
+                            <span id="word-count">0</span> words | <span id="char-count">0</span> chars
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="id_tone" class="form-label fw-bold">Tone</label>
+                            {{ form.tone }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_length_type" class="form-label fw-bold">Length</label>
+                            {{ form.length_type }}
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4 pt-2 position-relative">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">
+                            Humanize Text
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="loading-overlay rounded-3" id="loading-overlay">
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <div class="mt-2 fw-bold text-primary">Processing...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Output Section -->
+    {% if result %}
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0 bg-white h-100">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between">
+                <h5 class="mb-0 text-success fw-bold">Humanized Output</h5>
+                <div>
+                    <span class="badge bg-light text-dark border">{{ result.get_tone_display }}</span>
+                </div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="flex-grow-1 p-3 bg-light border rounded-3 mb-4" id="humanized-result">
+                    <p class="mb-0">{{ result.humanized_text|linebreaksbr }}</p>
+                </div>
+
+                <div class="mt-auto d-flex justify-content-between align-items-center flex-wrap">
+                    <div class="input-group" style="width: auto;">
+                        <button class="btn btn-outline-secondary copy-btn px-4" data-target="humanized-result">
+                            Copy
+                        </button>
+                        <button class="btn btn-outline-secondary" id="download-txt" data-target="humanized-result">
+                            TXT
+                        </button>
+                    </div>
+                    <a href="{% url 'history' %}" class="btn btn-outline-primary">
+                        History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

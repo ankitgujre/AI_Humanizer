@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - AI Prompt Humanizer{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-secondary rounded-4 bg-dark text-light overflow-hidden">
+                <div class="card-header bg-primary bg-opacity-25 border-bottom border-secondary text-center py-4">
+                    <h2 class="fw-bold mb-0">Welcome Back</h2>
+                    <p class="text-secondary small mt-1 mb-0">Login to your account</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" class="needs-validation">
+                        {% csrf_token %}
+                        
+                        {% if form.errors %}
+                            <div class="alert alert-danger" role="alert">
+                                Invalid username or password.
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-4">
+                            <label for="id_username" class="form-label text-muted small fw-bold">Username</label>
+                            <input type="text" name="username" class="form-control form-control-lg border-secondary" id="id_username" placeholder="Enter username" required autofocus>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="id_password" class="form-label text-muted small fw-bold">Password</label>
+                            <input type="password" name="password" class="form-control form-control-lg border-secondary" id="id_password" placeholder="Enter password" required>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow">Login <i class="bi bi-box-arrow-in-right ms-1"></i></button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-secondary bg-opacity-10 border-top border-secondary text-center py-3">
+                    <p class="mb-0 text-muted small">Don't have an account? <a href="{% url 'register' %}" class="text-primary text-decoration-none fw-bold">Sign up here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
